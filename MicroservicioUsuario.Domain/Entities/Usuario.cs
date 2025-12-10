@@ -16,6 +16,7 @@ namespace MicroservicioUsuario.Domain.Entities
         public string Email { get; set; } = string.Empty;
         public string Rol { get; set; } = string.Empty;
         public int Estado { get; set; }
+        public int DisponibleTarea { get; set; } = 1; // 1 = Disponible, 0 = Ocupado
         public bool RequiereCambioContraseña { get; set; }
         public DateTime FechaRegistro { get; set; }
         public DateTime UltimaModificacion { get; set; }

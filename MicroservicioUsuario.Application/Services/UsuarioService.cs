@@ -140,5 +140,29 @@ namespace MicroservicioUsuario.Application.Services
 
             return true;
         }
+
+        // ============================================================
+        // MÉTODOS PARA GESTIÓN DE DISPONIBILIDAD DE TAREAS
+        // ============================================================
+
+        public void MarcarEmpleadoOcupado(int idUsuario)
+        {
+            _repo.MarcarEmpleadoOcupado(idUsuario);
+        }
+
+        public void MarcarEmpleadoDisponible(int idUsuario)
+        {
+            _repo.MarcarEmpleadoDisponible(idUsuario);
+        }
+
+        public bool VerificarEmpleadoDisponible(int idUsuario)
+        {
+            return _repo.VerificarEmpleadoDisponible(idUsuario);
+        }
+
+        public IEnumerable<Usuario> ObtenerEmpleadosDisponibles()
+        {
+            return _repo.ObtenerEmpleadosDisponibles();
+        }
     }
 }

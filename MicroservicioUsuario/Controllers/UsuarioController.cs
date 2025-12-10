@@ -213,4 +213,83 @@ public class UsuarioController : ControllerBase
             return BadRequest(new { error = true, message = ex.Message });
         }
     }
+
+    // ============================================================
+    // ENDPOINTS PARA GESTIÓN DE DISPONIBILIDAD DE EMPLEADOS
+    // ============================================================
+
+    [HttpGet("empleados-disponibles")]
+    [Authorize]
+    public IActionResult GetEmpleadosDisponibles()
+    {
+        try
+        {
+            var empleados = _service.ObtenerEmpleadosDisponibles();
+            return Ok(new { error = false, data = empleados });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"Error al obtener empleados disponibles: {ex.Message}");
+            return StatusCode(500, new { error = true, message = "Error al obtener empleados disponibles." });
+        }
+    }
+
+    [HttpGet("{id}/disponible")]
+    [Authorize]
+    public IActionResult VerificarDisponibilidad(int id)
+    {
+        if (id <= 0)
+            return BadRequest(new { error = true, message = "ID inválido." });
+
+        try
+        {
+            var disponible = _service.VerificarEmpleadoDisponible(id);
+            return Ok(new { error = false, disponible = disponible });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"Error al verificar disponibilidad del usuario {id}: {ex.Message}");
+            return StatusCode(500, new { error = true, message = "Error al verificar disponibilidad." });
+        }
+    }
+
+    [HttpPut("{id}/marcar-ocupado")]
+    [Authorize]
+    public IActionResult MarcarOcupado(int id)
+    {
+        if (id <= 0)
+            return BadRequest(new { error = true, message = "ID inválido." });
+
+        try
+        {
+            _service.MarcarEmpleadoOcupado(id);
+            _logger.LogInformation($"Usuario {id} marcado como ocupado");
+            return Ok(new { error = false, message = "Usuario marcado como ocupado." });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"Error al marcar usuario {id} como ocupado: {ex.Message}");
+            return StatusCode(500, new { error = true, message = "Error al actualizar disponibilidad." });
+        }
+    }
+
+    [HttpPut("{id}/marcar-disponible")]
+    [Authorize]
+    public IActionResult MarcarDisponible(int id)
+    {
+        if (id <= 0)
+            return BadRequest(new { error = true, message = "ID inválido." });
+
+        try
+        {
+            _service.MarcarEmpleadoDisponible(id);
+            _logger.LogInformation($"Usuario {id} marcado como disponible");
+            return Ok(new { error = false, message = "Usuario marcado como disponible." });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError($"Error al marcar usuario {id} como disponible: {ex.Message}");
+            return StatusCode(500, new { error = true, message = "Error al actualizar disponibilidad." });
+        }
+    }
 }
